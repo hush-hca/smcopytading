@@ -110,6 +110,7 @@ const state = {
   selectedTrader: traders[0].id,
   portfolio: { astra: 32, delta: 25, novacap: 20, orion: 8 },
   lang: localStorage.getItem("signalvault-lang") || "en",
+  screen: "dashboard",
   maxAsset: 28,
   maxLev: 4.8,
   mddLimit: 12,
@@ -389,6 +390,16 @@ function setLanguage(lang) {
   state.lang = lang;
   localStorage.setItem("signalvault-lang", lang);
   render();
+}
+
+function switchScreen(screen) {
+  state.screen = screen;
+  document.querySelectorAll("[data-screen-panel]").forEach(panel => {
+    panel.classList.toggle("active", panel.dataset.screenPanel === screen);
+  });
+  document.querySelectorAll("nav [data-screen]").forEach(link => {
+    link.classList.toggle("active", link.dataset.screen === screen);
+  });
 }
 
 async function hyperliquidInfo(body) {
@@ -785,6 +796,12 @@ function runDefenseCheck() {
 }
 
 function bindControls() {
+  document.querySelectorAll("nav [data-screen]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      switchScreen(link.dataset.screen);
+    });
+  });
   $("#langEnBtn").addEventListener("click", () => setLanguage("en"));
   $("#langKoBtn").addEventListener("click", () => setLanguage("ko"));
   $("#sortMode").addEventListener("change", renderTraders);
@@ -832,6 +849,7 @@ function bindControls() {
 
 function render() {
   applyLanguage();
+  switchScreen(state.screen);
   renderTraders();
   renderProfile();
   renderPortfolio();

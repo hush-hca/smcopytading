@@ -167,6 +167,8 @@ h3 {
 
 .actions {
   align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .language-toggle {
@@ -175,6 +177,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
+  margin-right: 6px;
 }
 
 .language-toggle button {
@@ -215,6 +218,23 @@ button.primary {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin: 28px 0 14px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.workbench.screen.active,
+.portfolio-grid.screen.active {
+  display: grid;
+}
+
+.screen > .metric-grid {
+  margin-top: 28px;
 }
 
 .metric-grid article,
@@ -305,6 +325,10 @@ button.primary {
 
 .panel {
   padding: 18px;
+}
+
+.screen:not(.active) {
+  display: none !important;
 }
 
 .trader-list,

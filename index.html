@@ -16,11 +16,11 @@
         </div>
       </div>
       <nav>
-        <a class="active" href="#dashboard" data-i18n="navDashboard">Dashboard</a>
-        <a href="#traders" data-i18n="navDiscovery">Trader Discovery</a>
-        <a href="#portfolio" data-i18n="navPortfolio">Paper Portfolio</a>
-        <a href="#defense" data-i18n="navDefense">Circuit Breaker</a>
-        <a href="#how-to-use" data-i18n="navHowToUse">How to Use</a>
+        <a class="active" href="#dashboard-screen" data-screen="dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="#traders-screen" data-screen="traders" data-i18n="navDiscovery">Trader Discovery</a>
+        <a href="#portfolio-screen" data-screen="portfolio" data-i18n="navPortfolio">Paper Portfolio</a>
+        <a href="#defense-screen" data-screen="defense" data-i18n="navDefense">Circuit Breaker</a>
+        <a href="#how-to-use-screen" data-screen="how-to-use" data-i18n="navHowToUse">How to Use</a>
       </nav>
       <div class="system-card">
         <span class="pulse"></span>
@@ -48,56 +48,58 @@
         </div>
       </header>
 
-      <section class="metric-grid">
-        <article>
-          <span data-i18n="avgScoreLabel">AI Trust Score Avg</span>
-          <strong id="avgScore">0</strong>
-          <small data-i18n="avgScoreNote">Selected trader composite</small>
-        </article>
-        <article>
-          <span data-i18n="liveSourceLabel">Live DEX Source</span>
-          <strong id="liveSource">Demo</strong>
-          <small id="liveSourceNote">Hyperliquid ready</small>
-        </article>
-        <article>
-          <span data-i18n="netLevLabel">Net Leverage</span>
-          <strong id="netLeverage">0.00x</strong>
-          <small data-i18n="netLevNote">After trader weighting</small>
-        </article>
-        <article>
-          <span data-i18n="circuitStatusLabel">Circuit Status</span>
-          <strong id="circuitStatus">Armed</strong>
-          <small id="circuitNote">No active breach</small>
-        </article>
+      <section class="screen active" id="dashboard-screen" data-screen-panel="dashboard">
+        <div class="metric-grid">
+          <article>
+            <span data-i18n="avgScoreLabel">AI Trust Score Avg</span>
+            <strong id="avgScore">0</strong>
+            <small data-i18n="avgScoreNote">Selected trader composite</small>
+          </article>
+          <article>
+            <span data-i18n="liveSourceLabel">Live DEX Source</span>
+            <strong id="liveSource">Demo</strong>
+            <small id="liveSourceNote">Hyperliquid ready</small>
+          </article>
+          <article>
+            <span data-i18n="netLevLabel">Net Leverage</span>
+            <strong id="netLeverage">0.00x</strong>
+            <small data-i18n="netLevNote">After trader weighting</small>
+          </article>
+          <article>
+            <span data-i18n="circuitStatusLabel">Circuit Status</span>
+            <strong id="circuitStatus">Armed</strong>
+            <small id="circuitNote">No active breach</small>
+          </article>
+        </div>
+
+        <div class="dex-grid">
+          <article class="dex-card primary-dex">
+            <div>
+              <p class="eyebrow" data-i18n="realDataConnector">Real Data Connector</p>
+              <h2>Hyperliquid Public API</h2>
+              <small data-i18n="hyperDesc">Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.</small>
+            </div>
+            <div class="dex-status" id="hyperStatus" data-state-key="notConnected">Not connected</div>
+          </article>
+          <article class="dex-card">
+            <strong>Aster</strong>
+            <span data-i18n="asterVolume">$1.96B 24h volume</span>
+            <small data-i18n="asterDesc">High traffic; add when public trader-level API is available.</small>
+          </article>
+          <article class="dex-card">
+            <strong>Lighter</strong>
+            <span data-i18n="lighterVolume">$1.46B 24h volume</span>
+            <small data-i18n="lighterDesc">High traffic; good candidate for next connector.</small>
+          </article>
+          <article class="dex-card">
+            <strong>GMX</strong>
+            <span data-i18n="gmxVolume">$119M 24h volume</span>
+            <small data-i18n="gmxDesc">On-chain events can be indexed for wallet-level history.</small>
+          </article>
+        </div>
       </section>
 
-      <section class="dex-grid">
-        <article class="dex-card primary-dex">
-          <div>
-            <p class="eyebrow" data-i18n="realDataConnector">Real Data Connector</p>
-            <h2>Hyperliquid Public API</h2>
-            <small data-i18n="hyperDesc">Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.</small>
-          </div>
-          <div class="dex-status" id="hyperStatus" data-state-key="notConnected">Not connected</div>
-        </article>
-        <article class="dex-card">
-          <strong>Aster</strong>
-          <span data-i18n="asterVolume">$1.96B 24h volume</span>
-          <small data-i18n="asterDesc">High traffic; add when public trader-level API is available.</small>
-        </article>
-        <article class="dex-card">
-          <strong>Lighter</strong>
-          <span data-i18n="lighterVolume">$1.46B 24h volume</span>
-          <small data-i18n="lighterDesc">High traffic; good candidate for next connector.</small>
-        </article>
-        <article class="dex-card">
-          <strong>GMX</strong>
-          <span data-i18n="gmxVolume">$119M 24h volume</span>
-          <small data-i18n="gmxDesc">On-chain events can be indexed for wallet-level history.</small>
-        </article>
-      </section>
-
-      <section class="workbench">
+      <section class="workbench screen" id="traders-screen" data-screen-panel="traders">
         <div class="panel trader-panel" id="traders">
           <div class="panel-head">
             <div>
@@ -134,7 +136,7 @@
         </div>
       </section>
 
-      <section class="portfolio-grid" id="portfolio">
+      <section class="portfolio-grid screen" id="portfolio-screen" data-screen-panel="portfolio">
         <div class="panel">
           <div class="panel-head">
             <div>
@@ -182,7 +184,7 @@
         </div>
       </section>
 
-      <section class="panel defense-panel" id="defense">
+      <section class="panel defense-panel screen" id="defense-screen" data-screen-panel="defense">
         <div class="panel-head">
           <div>
             <p class="eyebrow" data-i18n="defenseSystem">Automated Defense System</p>
@@ -193,7 +195,7 @@
         <div class="event-log" id="eventLog"></div>
       </section>
 
-      <section class="panel how-panel" id="how-to-use">
+      <section class="panel how-panel screen" id="how-to-use-screen" data-screen-panel="how-to-use">
         <div class="panel-head">
           <div>
             <p class="eyebrow" data-i18n="howEyebrow">Operating Guide</p>
