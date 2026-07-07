@@ -12,20 +12,20 @@
         <div class="brand-mark">SV</div>
         <div>
           <strong>SignalVault</strong>
-          <span>Perp DEX intelligence</span>
+          <span data-i18n="brandTagline">Perp DEX intelligence</span>
         </div>
       </div>
       <nav>
-        <a class="active" href="#dashboard">Dashboard</a>
-        <a href="#traders">Trader Discovery</a>
-        <a href="#portfolio">Paper Portfolio</a>
-        <a href="#defense">Circuit Breaker</a>
+        <a class="active" href="#dashboard" data-i18n="navDashboard">Dashboard</a>
+        <a href="#traders" data-i18n="navDiscovery">Trader Discovery</a>
+        <a href="#portfolio" data-i18n="navPortfolio">Paper Portfolio</a>
+        <a href="#defense" data-i18n="navDefense">Circuit Breaker</a>
       </nav>
       <div class="system-card">
         <span class="pulse"></span>
         <div>
-          <strong>Live Indexer</strong>
-          <small>392,418 wallets scanned</small>
+          <strong data-i18n="liveIndexer">Live Indexer</strong>
+          <small data-i18n="walletsScanned">392,418 wallets scanned</small>
         </div>
       </div>
     </aside>
@@ -33,34 +33,38 @@
     <main id="dashboard">
       <header class="topbar">
         <div>
-          <p class="eyebrow">Smart Money Copy Trading</p>
-          <h1>Track the top 0.01% of perpetual DEX traders.</h1>
+          <p class="eyebrow" data-i18n="heroEyebrow">Smart Money Copy Trading</p>
+          <h1 data-i18n="heroTitle">Track the top 0.01% of perpetual DEX traders.</h1>
         </div>
         <div class="actions">
-          <button id="refreshBtn" type="button">Refresh Feed</button>
-          <button id="liveDataBtn" type="button">Load Live DEX Data</button>
-          <button id="simulateBtn" class="primary" type="button">Run Defense Check</button>
+          <div class="language-toggle" aria-label="Language selector">
+            <button id="langEnBtn" class="active" type="button">EN</button>
+            <button id="langKoBtn" type="button">KO</button>
+          </div>
+          <button id="refreshBtn" type="button" data-i18n="refreshFeed">Refresh Feed</button>
+          <button id="liveDataBtn" type="button" data-i18n="loadLiveDex">Load Live DEX Data</button>
+          <button id="simulateBtn" class="primary" type="button" data-i18n="runDefense">Run Defense Check</button>
         </div>
       </header>
 
       <section class="metric-grid">
         <article>
-          <span>AI Trust Score Avg</span>
+          <span data-i18n="avgScoreLabel">AI Trust Score Avg</span>
           <strong id="avgScore">0</strong>
-          <small>Selected trader composite</small>
+          <small data-i18n="avgScoreNote">Selected trader composite</small>
         </article>
         <article>
-          <span>Live DEX Source</span>
+          <span data-i18n="liveSourceLabel">Live DEX Source</span>
           <strong id="liveSource">Demo</strong>
           <small id="liveSourceNote">Hyperliquid ready</small>
         </article>
         <article>
-          <span>Net Leverage</span>
+          <span data-i18n="netLevLabel">Net Leverage</span>
           <strong id="netLeverage">0.00x</strong>
-          <small>After trader weighting</small>
+          <small data-i18n="netLevNote">After trader weighting</small>
         </article>
         <article>
-          <span>Circuit Status</span>
+          <span data-i18n="circuitStatusLabel">Circuit Status</span>
           <strong id="circuitStatus">Armed</strong>
           <small id="circuitNote">No active breach</small>
         </article>
@@ -69,26 +73,26 @@
       <section class="dex-grid">
         <article class="dex-card primary-dex">
           <div>
-            <p class="eyebrow">Real Data Connector</p>
+            <p class="eyebrow" data-i18n="realDataConnector">Real Data Connector</p>
             <h2>Hyperliquid Public API</h2>
-            <small>Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.</small>
+            <small data-i18n="hyperDesc">Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.</small>
           </div>
-          <div class="dex-status" id="hyperStatus">Not connected</div>
+          <div class="dex-status" id="hyperStatus" data-state-key="notConnected">Not connected</div>
         </article>
         <article class="dex-card">
           <strong>Aster</strong>
-          <span>$1.96B 24h volume</span>
-          <small>High traffic; add when public trader-level API is available.</small>
+          <span data-i18n="asterVolume">$1.96B 24h volume</span>
+          <small data-i18n="asterDesc">High traffic; add when public trader-level API is available.</small>
         </article>
         <article class="dex-card">
           <strong>Lighter</strong>
-          <span>$1.46B 24h volume</span>
-          <small>High traffic; good candidate for next connector.</small>
+          <span data-i18n="lighterVolume">$1.46B 24h volume</span>
+          <small data-i18n="lighterDesc">High traffic; good candidate for next connector.</small>
         </article>
         <article class="dex-card">
           <strong>GMX</strong>
-          <span>$119M 24h volume</span>
-          <small>On-chain events can be indexed for wallet-level history.</small>
+          <span data-i18n="gmxVolume">$119M 24h volume</span>
+          <small data-i18n="gmxDesc">On-chain events can be indexed for wallet-level history.</small>
         </article>
       </section>
 
@@ -96,19 +100,19 @@
         <div class="panel trader-panel" id="traders">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Discovery & Retrieval</p>
-              <h2>Real Trader Dashboard</h2>
+              <p class="eyebrow" data-i18n="discoveryEyebrow">Discovery & Retrieval</p>
+              <h2 data-i18n="realTraderDashboard">Real Trader Dashboard</h2>
             </div>
             <select id="sortMode" aria-label="Sort traders">
-              <option value="score">AI Trust Score</option>
-              <option value="pnl">30D PnL</option>
-              <option value="mdd">Lowest MDD</option>
-              <option value="win">Win Rate</option>
+              <option value="score" data-i18n="sortScore">AI Trust Score</option>
+              <option value="pnl" data-i18n="sortPnl">30D PnL</option>
+              <option value="mdd" data-i18n="sortMdd">Lowest MDD</option>
+              <option value="win" data-i18n="sortWin">Win Rate</option>
             </select>
           </div>
           <div class="wallet-loader">
             <input id="walletInput" type="text" value="0xdfc24b077bc1425ad1dea75bcb6f8158e10df303" aria-label="Hyperliquid wallet or vault address" />
-            <button id="walletLoadBtn" type="button">Track Wallet</button>
+            <button id="walletLoadBtn" type="button" data-i18n="trackWallet">Track Wallet</button>
           </div>
           <div class="trader-list" id="traderList"></div>
         </div>
@@ -116,7 +120,7 @@
         <div class="panel detail-panel">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Wallet Profile</p>
+              <p class="eyebrow" data-i18n="walletProfile">Wallet Profile</p>
               <h2 id="profileName">Select a trader</h2>
             </div>
             <button id="followBtn" type="button">Add to Portfolio</button>
@@ -124,7 +128,7 @@
           <div class="wallet-line" id="walletLine"></div>
           <canvas id="roiChart" width="780" height="260" aria-label="ROI chart"></canvas>
           <div class="profile-stats" id="profileStats"></div>
-          <h3>Real-Time Position Feed</h3>
+          <h3 data-i18n="positionFeed">Real-Time Position Feed</h3>
           <div class="positions" id="positionFeed"></div>
         </div>
       </section>
@@ -133,8 +137,8 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Paper Portfolio Engine</p>
-              <h2>Trader Combinations</h2>
+              <p class="eyebrow" data-i18n="paperEngine">Paper Portfolio Engine</p>
+              <h2 data-i18n="traderCombinations">Trader Combinations</h2>
             </div>
             <span class="chip" id="selectedCount">0 selected</span>
           </div>
@@ -144,24 +148,24 @@
         <div class="panel">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Risk Configuration</p>
-              <h2>Exposure Controls</h2>
+              <p class="eyebrow" data-i18n="riskConfig">Risk Configuration</p>
+              <h2 data-i18n="exposureControls">Exposure Controls</h2>
             </div>
           </div>
           <label class="control">
-            <span>Max single asset exposure <b id="maxAssetLabel">28%</b></span>
+            <span><span data-i18n="maxAssetExposure">Max single asset exposure</span> <b id="maxAssetLabel">28%</b></span>
             <input id="maxAsset" type="range" min="10" max="50" value="28" />
           </label>
           <label class="control">
-            <span>Max portfolio leverage <b id="maxLevLabel">4.8x</b></span>
+            <span><span data-i18n="maxPortfolioLev">Max portfolio leverage</span> <b id="maxLevLabel">4.8x</b></span>
             <input id="maxLev" type="range" min="1" max="5" step="0.1" value="4.8" />
           </label>
           <label class="control">
-            <span>Trader MDD ejection threshold <b id="mddLabel">12%</b></span>
+            <span><span data-i18n="mddThreshold">Trader MDD ejection threshold</span> <b id="mddLabel">12%</b></span>
             <input id="mddLimit" type="range" min="5" max="25" value="12" />
           </label>
           <label class="control">
-            <span>Portfolio stop-loss <b id="stopLabel">7%</b></span>
+            <span><span data-i18n="portfolioStopLoss">Portfolio stop-loss</span> <b id="stopLabel">7%</b></span>
             <input id="stopLoss" type="range" min="3" max="20" value="7" />
           </label>
         </div>
@@ -169,8 +173,8 @@
         <div class="panel net-panel">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Net Exposure Calculation</p>
-              <h2>Aggregated Long/Short Signals</h2>
+              <p class="eyebrow" data-i18n="netExposureCalc">Net Exposure Calculation</p>
+              <h2 data-i18n="aggregatedSignals">Aggregated Long/Short Signals</h2>
             </div>
           </div>
           <div id="exposureBars" class="exposure-bars"></div>
@@ -180,8 +184,8 @@
       <section class="panel defense-panel" id="defense">
         <div class="panel-head">
           <div>
-            <p class="eyebrow">Automated Defense System</p>
-            <h2>Circuit Breaker Events</h2>
+            <p class="eyebrow" data-i18n="defenseSystem">Automated Defense System</p>
+            <h2 data-i18n="circuitEvents">Circuit Breaker Events</h2>
           </div>
           <span class="chip danger" id="riskBadge">Monitoring</span>
         </div>

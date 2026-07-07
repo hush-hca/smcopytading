@@ -169,6 +169,29 @@ h3 {
   align-items: center;
 }
 
+.language-toggle {
+  display: flex;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.language-toggle button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 0 12px;
+}
+
+.language-toggle button.active {
+  background: var(--green);
+  color: #06110d;
+  font-weight: 900;
+}
+
 button,
 select {
   min-height: 40px;

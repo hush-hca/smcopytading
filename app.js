@@ -109,6 +109,7 @@ let traders = [
 const state = {
   selectedTrader: traders[0].id,
   portfolio: { astra: 32, delta: 25, novacap: 20, orion: 8 },
+  lang: localStorage.getItem("signalvault-lang") || "en",
   maxAsset: 28,
   maxLev: 4.8,
   mddLimit: 12,
@@ -117,8 +118,8 @@ const state = {
   liveMode: false,
   livePrices: {},
   events: [
-    { level: "ok", title: "Portfolio initialized", text: "4 traders selected with capped leverage and asset exposure." },
-    { level: "ok", title: "Indexer heartbeat", text: "Position feed synced 11 seconds ago." }
+    { level: "ok", titleKey: "portfolioInitializedTitle", textKey: "portfolioInitializedText" },
+    { level: "ok", titleKey: "indexerHeartbeatTitle", textKey: "indexerHeartbeatText" }
   ]
 };
 
@@ -126,6 +127,245 @@ const fmtMoney = value => `$${Math.round(value).toLocaleString()}`;
 const $ = selector => document.querySelector(selector);
 const HYPERLIQUID_INFO_URL = "https://api.hyperliquid.xyz/info";
 const HLP_VAULT_ADDRESS = "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303";
+const i18n = {
+  en: {
+    brandTagline: "Perp DEX intelligence",
+    navDashboard: "Dashboard",
+    navDiscovery: "Trader Discovery",
+    navPortfolio: "Paper Portfolio",
+    navDefense: "Circuit Breaker",
+    liveIndexer: "Live Indexer",
+    walletsScanned: "392,418 wallets scanned",
+    heroEyebrow: "Smart Money Copy Trading",
+    heroTitle: "Track the top 0.01% of perpetual DEX traders.",
+    refreshFeed: "Refresh Feed",
+    loadLiveDex: "Load Live DEX Data",
+    runDefense: "Run Defense Check",
+    avgScoreLabel: "AI Trust Score Avg",
+    avgScoreNote: "Selected trader composite",
+    liveSourceLabel: "Live DEX Source",
+    liveSourceReady: "Hyperliquid ready",
+    netLevLabel: "Net Leverage",
+    netLevNote: "After trader weighting",
+    circuitStatusLabel: "Circuit Status",
+    noActiveBreach: "No active breach",
+    riskExceeded: "Risk limits exceeded",
+    simulationTerminated: "Simulation terminated",
+    armed: "Armed",
+    warning: "Warning",
+    stopped: "Stopped",
+    actionNeeded: "Action Needed",
+    monitoring: "Monitoring",
+    realDataConnector: "Real Data Connector",
+    hyperDesc: "Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.",
+    notConnected: "Not connected",
+    connecting: "Connecting...",
+    live: "Live",
+    failed: "Failed",
+    loadingWallet: "Loading wallet...",
+    asterVolume: "$1.96B 24h volume",
+    asterDesc: "High traffic; add when public trader-level API is available.",
+    lighterVolume: "$1.46B 24h volume",
+    lighterDesc: "High traffic; good candidate for next connector.",
+    gmxVolume: "$119M 24h volume",
+    gmxDesc: "On-chain events can be indexed for wallet-level history.",
+    discoveryEyebrow: "Discovery & Retrieval",
+    realTraderDashboard: "Real Trader Dashboard",
+    sortScore: "AI Trust Score",
+    sortPnl: "30D PnL",
+    sortMdd: "Lowest MDD",
+    sortWin: "Win Rate",
+    trackWallet: "Track Wallet",
+    walletProfile: "Wallet Profile",
+    selectTrader: "Select a trader",
+    addToPortfolio: "Add to Portfolio",
+    inPortfolio: "In Portfolio",
+    positionFeed: "Real-Time Position Feed",
+    cumulativeRoi: "Cumulative ROI",
+    assetAllocation: "Asset Allocation",
+    avgHoldTime: "Avg Hold Time",
+    liquidations: "Liquidations",
+    funding: "Funding",
+    entry: "Entry",
+    paperEngine: "Paper Portfolio Engine",
+    traderCombinations: "Trader Combinations",
+    selected: "selected",
+    riskConfig: "Risk Configuration",
+    exposureControls: "Exposure Controls",
+    maxAssetExposure: "Max single asset exposure",
+    maxPortfolioLev: "Max portfolio leverage",
+    mddThreshold: "Trader MDD ejection threshold",
+    portfolioStopLoss: "Portfolio stop-loss",
+    netExposureCalc: "Net Exposure Calculation",
+    aggregatedSignals: "Aggregated Long/Short Signals",
+    noNetExposure: "No net exposure yet.",
+    noPortfolio: "Select traders from the discovery panel to build a virtual fund.",
+    score: "Score",
+    remove: "Remove",
+    defenseSystem: "Automated Defense System",
+    circuitEvents: "Circuit Breaker Events",
+    liveMid: "live mid",
+    tracked: "tracked",
+    liveLoadedTitle: "Hyperliquid live data loaded",
+    liveLoadedText: "{name} was added from public vault data.",
+    portfolioInitializedTitle: "Portfolio initialized",
+    portfolioInitializedText: "4 traders selected with capped leverage and asset exposure.",
+    indexerHeartbeatTitle: "Indexer heartbeat",
+    indexerHeartbeatText: "Position feed synced 11 seconds ago.",
+    invalidAddressTitle: "Invalid address",
+    invalidAddressText: "Enter a 42-character Hyperliquid wallet or vault address.",
+    walletTrackedTitle: "Wallet tracked",
+    walletTrackedText: "{name} was added from Hyperliquid public data.",
+    requestFailedTitle: "Hyperliquid request failed",
+    liveUnavailableTitle: "Live data unavailable",
+    refreshFailedTitle: "Refresh failed",
+    feedRefreshedTitle: "Feed refreshed",
+    feedRefreshedText: "Real-time positions and risk metrics recalculated.",
+    traderAddedText: "Trader signal stream included in paper portfolio.",
+    traderRemovedTitle: "Trader removed",
+    traderRemovedText: "Manual portfolio composition changed.",
+    autoEjectedText: "MDD {mdd}% or liquidation count {liq} breached the defense policy.",
+    stopTriggeredTitle: "Portfolio stop-loss triggered",
+    stopTriggeredText: "Paper fund loss reached {loss}%, forcing simulation close.",
+    defensePassedTitle: "Defense check passed",
+    defensePassedText: "No trader or portfolio rule was breached."
+  },
+  ko: {
+    brandTagline: "Perp DEX 인텔리전스",
+    navDashboard: "대시보드",
+    navDiscovery: "트레이더 발굴",
+    navPortfolio: "페이퍼 포트폴리오",
+    navDefense: "서킷 브레이커",
+    liveIndexer: "실시간 인덱서",
+    walletsScanned: "392,418개 지갑 분석",
+    heroEyebrow: "스마트머니 카피트레이딩",
+    heroTitle: "Perpetual DEX 트레이더 상위 0.01%를 추적합니다.",
+    refreshFeed: "피드 새로고침",
+    loadLiveDex: "실시간 DEX 데이터 불러오기",
+    runDefense: "방어 시스템 점검",
+    avgScoreLabel: "AI 신뢰 점수 평균",
+    avgScoreNote: "선택된 트레이더 종합 점수",
+    liveSourceLabel: "실시간 DEX 소스",
+    liveSourceReady: "Hyperliquid 연결 준비됨",
+    netLevLabel: "순 레버리지",
+    netLevNote: "트레이더 가중치 반영",
+    circuitStatusLabel: "서킷 상태",
+    noActiveBreach: "활성 위험 없음",
+    riskExceeded: "위험 한도 초과",
+    simulationTerminated: "시뮬레이션 종료",
+    armed: "정상",
+    warning: "주의",
+    stopped: "중지됨",
+    actionNeeded: "조치 필요",
+    monitoring: "모니터링 중",
+    realDataConnector: "실데이터 커넥터",
+    hyperDesc: "지갑 단위 Perp 데이터, 오픈 포지션, 체결, vault 포트폴리오 히스토리를 가져오기 좋은 첫 번째 소스입니다.",
+    notConnected: "미연결",
+    connecting: "연결 중...",
+    live: "실시간",
+    failed: "실패",
+    loadingWallet: "지갑 불러오는 중...",
+    asterVolume: "24시간 거래량 $1.96B",
+    asterDesc: "트래픽이 높으며, 공개 트레이더 API가 확보되면 추가할 수 있습니다.",
+    lighterVolume: "24시간 거래량 $1.46B",
+    lighterDesc: "트래픽이 높은 다음 커넥터 후보입니다.",
+    gmxVolume: "24시간 거래량 $119M",
+    gmxDesc: "온체인 이벤트를 인덱싱해 지갑 단위 기록을 만들 수 있습니다.",
+    discoveryEyebrow: "발굴 및 조회",
+    realTraderDashboard: "실제 트레이더 대시보드",
+    sortScore: "AI 신뢰 점수",
+    sortPnl: "30일 PnL",
+    sortMdd: "최저 MDD",
+    sortWin: "승률",
+    trackWallet: "지갑 추적",
+    walletProfile: "지갑 프로필",
+    selectTrader: "트레이더 선택",
+    addToPortfolio: "포트폴리오에 추가",
+    inPortfolio: "포트폴리오 포함",
+    positionFeed: "실시간 포지션 피드",
+    cumulativeRoi: "누적 ROI",
+    assetAllocation: "자산 배분",
+    avgHoldTime: "평균 보유 시간",
+    liquidations: "청산 횟수",
+    funding: "펀딩",
+    entry: "진입가",
+    paperEngine: "페이퍼 포트폴리오 엔진",
+    traderCombinations: "트레이더 조합",
+    selected: "명 선택",
+    riskConfig: "리스크 설정",
+    exposureControls: "노출 제어",
+    maxAssetExposure: "단일 자산 최대 노출",
+    maxPortfolioLev: "포트폴리오 최대 레버리지",
+    mddThreshold: "트레이더 MDD 퇴출 기준",
+    portfolioStopLoss: "포트폴리오 손절 기준",
+    netExposureCalc: "순 노출 계산",
+    aggregatedSignals: "통합 롱/숏 시그널",
+    noNetExposure: "아직 순 노출이 없습니다.",
+    noPortfolio: "발굴 패널에서 트레이더를 선택해 가상 펀드를 구성하세요.",
+    score: "점수",
+    remove: "제거",
+    defenseSystem: "자동 방어 시스템",
+    circuitEvents: "서킷 브레이커 이벤트",
+    liveMid: "실시간 미드",
+    tracked: "추적 중",
+    liveLoadedTitle: "Hyperliquid 실시간 데이터 로드 완료",
+    liveLoadedText: "{name} vault 공개 데이터가 트레이더 소스로 추가되었습니다.",
+    portfolioInitializedTitle: "포트폴리오 초기화 완료",
+    portfolioInitializedText: "4명의 트레이더가 레버리지 및 자산 노출 한도와 함께 선택되었습니다.",
+    indexerHeartbeatTitle: "인덱서 정상 작동",
+    indexerHeartbeatText: "포지션 피드가 11초 전에 동기화되었습니다.",
+    invalidAddressTitle: "잘못된 주소",
+    invalidAddressText: "42자 형식의 Hyperliquid 지갑 또는 vault 주소를 입력하세요.",
+    walletTrackedTitle: "지갑 추적 시작",
+    walletTrackedText: "{name} 공개 데이터가 Hyperliquid에서 추가되었습니다.",
+    requestFailedTitle: "Hyperliquid 요청 실패",
+    liveUnavailableTitle: "실시간 데이터 사용 불가",
+    refreshFailedTitle: "새로고침 실패",
+    feedRefreshedTitle: "피드 새로고침 완료",
+    feedRefreshedText: "실시간 포지션과 리스크 지표를 다시 계산했습니다.",
+    traderAddedText: "트레이더 시그널 스트림이 페이퍼 포트폴리오에 포함되었습니다.",
+    traderRemovedTitle: "트레이더 제거",
+    traderRemovedText: "포트폴리오 구성이 수동으로 변경되었습니다.",
+    autoEjectedText: "MDD {mdd}% 또는 청산 횟수 {liq}가 방어 정책을 초과했습니다.",
+    stopTriggeredTitle: "포트폴리오 손절 작동",
+    stopTriggeredText: "페이퍼 펀드 손실이 {loss}%에 도달해 시뮬레이션을 강제 종료했습니다.",
+    defensePassedTitle: "방어 점검 통과",
+    defensePassedText: "트레이더 또는 포트폴리오 규칙 위반이 없습니다."
+  }
+};
+
+function t(key, params = {}) {
+  const template = i18n[state.lang]?.[key] || i18n.en[key] || key;
+  return Object.entries(params).reduce((text, [param, value]) => text.replaceAll(`{${param}}`, value), template);
+}
+
+function setStatusText(element, key) {
+  element.textContent = t(key);
+  element.dataset.stateKey = key;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = state.lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-state-key]").forEach(element => {
+    element.textContent = t(element.dataset.stateKey);
+  });
+  $("#langEnBtn").classList.toggle("active", state.lang === "en");
+  $("#langKoBtn").classList.toggle("active", state.lang === "ko");
+  if (!state.liveMode) {
+    $("#liveSourceNote").textContent = t("liveSourceReady");
+  } else if (state.livePrices.BTC) {
+    $("#liveSourceNote").textContent = `BTC ${Number(state.livePrices.BTC || 0).toLocaleString()} ${t("liveMid")}`;
+  }
+}
+
+function setLanguage(lang) {
+  state.lang = lang;
+  localStorage.setItem("signalvault-lang", lang);
+  render();
+}
 
 async function hyperliquidInfo(body) {
   const response = await fetch(HYPERLIQUID_INFO_URL, {
@@ -258,7 +498,7 @@ function upsertTrader(trader, weight = 18) {
 }
 
 async function loadHyperliquidMarketData() {
-  $("#hyperStatus").textContent = "Connecting...";
+  setStatusText($("#hyperStatus"), "connecting");
   const mids = await hyperliquidInfo({ type: "allMids" });
   state.livePrices = {
     BTC: mids.BTC || mids.UBTC,
@@ -271,12 +511,12 @@ async function loadHyperliquidMarketData() {
   upsertTrader(trader, 20);
   state.liveMode = true;
   $("#liveSource").textContent = "Hyperliquid";
-  $("#liveSourceNote").textContent = `BTC ${Number(state.livePrices.BTC || 0).toLocaleString()} live mid`;
-  $("#hyperStatus").textContent = "Live";
+  $("#liveSourceNote").textContent = `BTC ${Number(state.livePrices.BTC || 0).toLocaleString()} ${t("liveMid")}`;
+  setStatusText($("#hyperStatus"), "live");
   state.events.unshift({
     level: "ok",
-    title: "Hyperliquid live data loaded",
-    text: `${trader.name} was added from public vault data.`
+    title: t("liveLoadedTitle"),
+    text: t("liveLoadedText", { name: trader.name })
   });
   render();
 }
@@ -284,11 +524,11 @@ async function loadHyperliquidMarketData() {
 async function trackHyperliquidAddress() {
   const address = $("#walletInput").value.trim();
   if (!/^0x[a-fA-F0-9]{40}$/.test(address)) {
-    state.events.unshift({ level: "warn", title: "Invalid address", text: "Enter a 42-character Hyperliquid wallet or vault address." });
+    state.events.unshift({ level: "warn", title: t("invalidAddressTitle"), text: t("invalidAddressText") });
     renderEvents();
     return;
   }
-  $("#hyperStatus").textContent = "Loading wallet...";
+  setStatusText($("#hyperStatus"), "loadingWallet");
   try {
     let trader;
     if (address.toLowerCase() === HLP_VAULT_ADDRESS.toLowerCase()) {
@@ -299,14 +539,14 @@ async function trackHyperliquidAddress() {
       trader = buildWalletTrader(address, clearinghouseState);
     }
     upsertTrader(trader, 18);
-    $("#hyperStatus").textContent = "Live";
+    setStatusText($("#hyperStatus"), "live");
     $("#liveSource").textContent = "Hyperliquid";
-    $("#liveSourceNote").textContent = `${trader.wallet} tracked`;
-    state.events.unshift({ level: "ok", title: "Wallet tracked", text: `${trader.name} was added from Hyperliquid public data.` });
+    $("#liveSourceNote").textContent = `${trader.wallet} ${t("tracked")}`;
+    state.events.unshift({ level: "ok", title: t("walletTrackedTitle"), text: t("walletTrackedText", { name: trader.name }) });
     render();
   } catch (error) {
-    $("#hyperStatus").textContent = "Failed";
-    state.events.unshift({ level: "warn", title: "Hyperliquid request failed", text: error.message });
+    setStatusText($("#hyperStatus"), "failed");
+    state.events.unshift({ level: "warn", title: t("requestFailedTitle"), text: error.message });
     renderEvents();
   }
 }
@@ -323,17 +563,17 @@ function renderTraders() {
     if (mode === "win") return b.win - a.win;
     return b.score - a.score;
   });
-  $("#traderList").innerHTML = sorted.map(t => `
-    <article class="trader-card ${t.id === state.selectedTrader ? "active" : ""}" data-id="${t.id}">
+  $("#traderList").innerHTML = sorted.map(trader => `
+    <article class="trader-card ${trader.id === state.selectedTrader ? "active" : ""}" data-id="${trader.id}">
       <div class="card-top">
-        <div><strong>${t.name}</strong><br><small>${t.wallet}</small></div>
-        <div class="score">${t.score}</div>
+        <div><strong>${trader.name}</strong><br><small>${trader.wallet}</small></div>
+        <div class="score">${trader.score}</div>
       </div>
       <div class="mini-stats">
-        <div><span>30D PnL</span><strong>${fmtMoney(t.pnl)}</strong></div>
-        <div><span>ROI</span><strong>${t.roi}%</strong></div>
-        <div><span>Win</span><strong>${t.win}%</strong></div>
-        <div><span>MDD</span><strong>${t.mdd}%</strong></div>
+        <div><span>${t("sortPnl")}</span><strong>${fmtMoney(trader.pnl)}</strong></div>
+        <div><span>ROI</span><strong>${trader.roi}%</strong></div>
+        <div><span>${t("sortWin")}</span><strong>${trader.win}%</strong></div>
+        <div><span>MDD</span><strong>${trader.mdd}%</strong></div>
       </div>
     </article>
   `).join("");
@@ -385,39 +625,39 @@ function drawChart(trader) {
 }
 
 function renderProfile() {
-  const t = selectedTrader();
-  $("#profileName").textContent = t.name;
-  $("#walletLine").innerHTML = `<span>${t.wallet}</span><span>Funding ${fmtMoney(t.funding)}</span>`;
-  $("#followBtn").textContent = state.portfolio[t.id] ? "In Portfolio" : "Add to Portfolio";
+  const trader = selectedTrader();
+  $("#profileName").textContent = trader.name;
+  $("#walletLine").innerHTML = `<span>${trader.wallet}</span><span>${t("funding")} ${fmtMoney(trader.funding)}</span>`;
+  $("#followBtn").textContent = state.portfolio[trader.id] ? t("inPortfolio") : t("addToPortfolio");
   $("#profileStats").innerHTML = `
-    <div><span>Cumulative ROI</span><strong>${t.roi}%</strong></div>
-    <div><span>Asset Allocation</span><strong>${t.allocation}</strong></div>
-    <div><span>Avg Hold Time</span><strong>${t.hold}</strong></div>
-    <div><span>Liquidations</span><strong>${t.liq}</strong></div>
+    <div><span>${t("cumulativeRoi")}</span><strong>${trader.roi}%</strong></div>
+    <div><span>${t("assetAllocation")}</span><strong>${trader.allocation}</strong></div>
+    <div><span>${t("avgHoldTime")}</span><strong>${trader.hold}</strong></div>
+    <div><span>${t("liquidations")}</span><strong>${trader.liq}</strong></div>
   `;
-  $("#positionFeed").innerHTML = t.positions.map(p => `
+  $("#positionFeed").innerHTML = trader.positions.map(p => `
     <div class="position">
       <div><strong>${p.asset}</strong> <span class="${p.side === "LONG" ? "long" : "short"}">${p.side}</span></div>
-      <span>Entry ${p.entry}</span>
+      <span>${t("entry")} ${p.entry}</span>
       <span>${p.lev}x</span>
     </div>
   `).join("");
-  drawChart(t);
+  drawChart(trader);
 }
 
 function renderPortfolio() {
   const ids = Object.keys(state.portfolio);
-  $("#selectedCount").textContent = `${ids.length} selected`;
+  $("#selectedCount").textContent = state.lang === "ko" ? `${ids.length}${t("selected")}` : `${ids.length} ${t("selected")}`;
   $("#portfolioRows").innerHTML = ids.length ? ids.map(id => {
-    const t = traders.find(item => item.id === id);
+    const trader = traders.find(item => item.id === id);
     return `
       <div class="portfolio-row">
-        <div><strong>${t.name}</strong><br><small>Score ${t.score} / MDD ${t.mdd}%</small></div>
-        <input type="number" min="1" max="100" value="${state.portfolio[id]}" data-weight="${id}" aria-label="${t.name} weight" />
-        <button type="button" data-remove="${id}">Remove</button>
+        <div><strong>${trader.name}</strong><br><small>${t("score")} ${trader.score} / MDD ${trader.mdd}%</small></div>
+        <input type="number" min="1" max="100" value="${state.portfolio[id]}" data-weight="${id}" aria-label="${trader.name} weight" />
+        <button type="button" data-remove="${id}">${t("remove")}</button>
       </div>
     `;
-  }).join("") : `<p class="muted">Select traders from the discovery panel to build a virtual fund.</p>`;
+  }).join("") : `<p class="muted">${t("noPortfolio")}</p>`;
 
   document.querySelectorAll("[data-weight]").forEach(input => {
     input.addEventListener("input", () => {
@@ -428,7 +668,7 @@ function renderPortfolio() {
   document.querySelectorAll("[data-remove]").forEach(btn => {
     btn.addEventListener("click", () => {
       delete state.portfolio[btn.dataset.remove];
-      state.events.unshift({ level: "warn", title: "Trader removed", text: "Manual portfolio composition changed." });
+      state.events.unshift({ level: "warn", title: t("traderRemovedTitle"), text: t("traderRemovedText") });
       render();
     });
   });
@@ -472,20 +712,20 @@ function updateCalculatedPanels() {
         <span class="${side}">${value >= 0 ? "+" : ""}${value.toFixed(1)}%</span>
       </div>
     `;
-  }).join("") : `<p class="muted">No net exposure yet.</p>`;
+  }).join("") : `<p class="muted">${t("noNetExposure")}</p>`;
 
   const breach = leverage > state.maxLev || rows.some(([, value]) => Math.abs(value) > state.maxAsset);
-  $("#circuitStatus").textContent = state.stopped ? "Stopped" : breach ? "Warning" : "Armed";
-  $("#circuitNote").textContent = state.stopped ? "Simulation terminated" : breach ? "Risk limits exceeded" : "No active breach";
-  $("#riskBadge").textContent = breach || state.stopped ? "Action Needed" : "Monitoring";
+  $("#circuitStatus").textContent = state.stopped ? t("stopped") : breach ? t("warning") : t("armed");
+  $("#circuitNote").textContent = state.stopped ? t("simulationTerminated") : breach ? t("riskExceeded") : t("noActiveBreach");
+  $("#riskBadge").textContent = breach || state.stopped ? t("actionNeeded") : t("monitoring");
 }
 
 function renderEvents() {
   $("#eventLog").innerHTML = state.events.map(event => `
     <div class="event">
       <div>
-        <strong class="${event.level === "danger" ? "danger" : event.level === "warn" ? "short" : "long"}">${event.title}</strong>
-        <span class="muted">${event.text}</span>
+        <strong class="${event.level === "danger" ? "danger" : event.level === "warn" ? "short" : "long"}">${event.titleKey ? t(event.titleKey) : event.title}</strong>
+        <span class="muted">${event.textKey ? t(event.textKey) : event.text}</span>
       </div>
       <small>${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</small>
     </div>
@@ -495,14 +735,14 @@ function renderEvents() {
 function runDefenseCheck() {
   let changed = false;
   Object.keys(state.portfolio).forEach(id => {
-    const t = traders.find(item => item.id === id);
-    if (t.mdd > state.mddLimit || t.liq > 0) {
+    const trader = traders.find(item => item.id === id);
+    if (trader.mdd > state.mddLimit || trader.liq > 0) {
       delete state.portfolio[id];
       changed = true;
       state.events.unshift({
         level: "danger",
-        title: `${t.name} auto-ejected`,
-        text: `MDD ${t.mdd}% or liquidation count ${t.liq} breached the defense policy.`
+        title: state.lang === "ko" ? `${trader.name} 자동 퇴출` : `${trader.name} auto-ejected`,
+        text: t("autoEjectedText", { mdd: trader.mdd, liq: trader.liq })
       });
     }
   });
@@ -511,30 +751,32 @@ function runDefenseCheck() {
     state.stopped = true;
     state.events.unshift({
       level: "danger",
-      title: "Portfolio stop-loss triggered",
-      text: `Paper fund loss reached ${simulatedLoss}%, forcing simulation close.`
+      title: t("stopTriggeredTitle"),
+      text: t("stopTriggeredText", { loss: simulatedLoss })
     });
   } else if (!changed) {
-    state.events.unshift({ level: "ok", title: "Defense check passed", text: "No trader or portfolio rule was breached." });
+    state.events.unshift({ level: "ok", title: t("defensePassedTitle"), text: t("defensePassedText") });
   }
   render();
 }
 
 function bindControls() {
+  $("#langEnBtn").addEventListener("click", () => setLanguage("en"));
+  $("#langKoBtn").addEventListener("click", () => setLanguage("ko"));
   $("#sortMode").addEventListener("change", renderTraders);
   $("#followBtn").addEventListener("click", () => {
     const id = state.selectedTrader;
     if (!state.portfolio[id]) {
       state.portfolio[id] = 15;
-      state.events.unshift({ level: "ok", title: `${selectedTrader().name} added`, text: "Trader signal stream included in paper portfolio." });
+      state.events.unshift({ level: "ok", title: `${selectedTrader().name} added`, text: t("traderAddedText") });
       render();
     }
   });
   $("#simulateBtn").addEventListener("click", runDefenseCheck);
   $("#liveDataBtn").addEventListener("click", () => {
     loadHyperliquidMarketData().catch(error => {
-      $("#hyperStatus").textContent = "Failed";
-      state.events.unshift({ level: "warn", title: "Live data unavailable", text: error.message });
+      setStatusText($("#hyperStatus"), "failed");
+      state.events.unshift({ level: "warn", title: t("liveUnavailableTitle"), text: error.message });
       renderEvents();
     });
   });
@@ -542,11 +784,11 @@ function bindControls() {
   $("#refreshBtn").addEventListener("click", () => {
     if (state.liveMode) {
       loadHyperliquidMarketData().catch(error => {
-        state.events.unshift({ level: "warn", title: "Refresh failed", text: error.message });
+        state.events.unshift({ level: "warn", title: t("refreshFailedTitle"), text: error.message });
         renderEvents();
       });
     } else {
-      state.events.unshift({ level: "ok", title: "Feed refreshed", text: "Real-time positions and risk metrics recalculated." });
+      state.events.unshift({ level: "ok", title: t("feedRefreshedTitle"), text: t("feedRefreshedText") });
       render();
     }
   });
@@ -565,6 +807,7 @@ function bindControls() {
 }
 
 function render() {
+  applyLanguage();
   renderTraders();
   renderProfile();
   renderPortfolio();

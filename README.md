@@ -4,6 +4,8 @@ A static prototype for a smart money copy trading dashboard focused on perpetual
 
 Open `index.html` in a browser to run the demo.
 
+The interface supports English and Korean. Use the **EN / KO** toggle in the top bar to switch languages.
+
 ## Real DEX Data
 
 The dashboard can load live public Hyperliquid data directly from `https://api.hyperliquid.xyz/info`.
