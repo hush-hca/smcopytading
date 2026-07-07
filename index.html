@@ -38,6 +38,7 @@
         </div>
         <div class="actions">
           <button id="refreshBtn" type="button">Refresh Feed</button>
+          <button id="liveDataBtn" type="button">Load Live DEX Data</button>
           <button id="simulateBtn" class="primary" type="button">Run Defense Check</button>
         </div>
       </header>
@@ -49,9 +50,9 @@
           <small>Selected trader composite</small>
         </article>
         <article>
-          <span>Virtual AUM</span>
-          <strong>$1,000,000</strong>
-          <small>Paper trading balance</small>
+          <span>Live DEX Source</span>
+          <strong id="liveSource">Demo</strong>
+          <small id="liveSourceNote">Hyperliquid ready</small>
         </article>
         <article>
           <span>Net Leverage</span>
@@ -62,6 +63,32 @@
           <span>Circuit Status</span>
           <strong id="circuitStatus">Armed</strong>
           <small id="circuitNote">No active breach</small>
+        </article>
+      </section>
+
+      <section class="dex-grid">
+        <article class="dex-card primary-dex">
+          <div>
+            <p class="eyebrow">Real Data Connector</p>
+            <h2>Hyperliquid Public API</h2>
+            <small>Best first source for wallet-level perp data, open positions, fills, and vault portfolio history.</small>
+          </div>
+          <div class="dex-status" id="hyperStatus">Not connected</div>
+        </article>
+        <article class="dex-card">
+          <strong>Aster</strong>
+          <span>$1.96B 24h volume</span>
+          <small>High traffic; add when public trader-level API is available.</small>
+        </article>
+        <article class="dex-card">
+          <strong>Lighter</strong>
+          <span>$1.46B 24h volume</span>
+          <small>High traffic; good candidate for next connector.</small>
+        </article>
+        <article class="dex-card">
+          <strong>GMX</strong>
+          <span>$119M 24h volume</span>
+          <small>On-chain events can be indexed for wallet-level history.</small>
         </article>
       </section>
 
@@ -78,6 +105,10 @@
               <option value="mdd">Lowest MDD</option>
               <option value="win">Win Rate</option>
             </select>
+          </div>
+          <div class="wallet-loader">
+            <input id="walletInput" type="text" value="0xdfc24b077bc1425ad1dea75bcb6f8158e10df303" aria-label="Hyperliquid wallet or vault address" />
+            <button id="walletLoadBtn" type="button">Track Wallet</button>
           </div>
           <div class="trader-list" id="traderList"></div>
         </div>
