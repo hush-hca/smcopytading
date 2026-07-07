@@ -360,6 +360,45 @@ button.primary {
   gap: 10px;
 }
 
+.card-actions,
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.profile-actions {
+  justify-content: flex-end;
+}
+
+.dex-link {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(85, 166, 255, 0.45);
+  border-radius: 8px;
+  padding: 0 13px;
+  color: var(--blue);
+  background: rgba(85, 166, 255, 0.08);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dex-link:hover {
+  border-color: var(--blue);
+  background: rgba(85, 166, 255, 0.14);
+}
+
+.dex-link.compact {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
 .score {
   color: var(--green);
   font-weight: 900;
@@ -602,6 +641,15 @@ input[type="range"] {
   .actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .profile-actions {
+    justify-content: stretch;
+  }
+
+  .profile-actions .dex-link,
+  .profile-actions button {
+    width: 100%;
   }
 
   .metric-grid,

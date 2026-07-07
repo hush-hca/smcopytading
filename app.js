@@ -1,8 +1,13 @@
+const HYPERLIQUID_EXPLORER_URL = "https://app.hyperliquid.xyz/explorer/address/";
+const dexUrl = address => address ? `${HYPERLIQUID_EXPLORER_URL}${address}` : "https://app.hyperliquid.xyz/";
+const traderDexUrl = trader => trader.dexUrl || dexUrl(trader.fullAddress);
+
 let traders = [
   {
     id: "astra",
     name: "Astra Quant",
     wallet: "0x71c8...F92a",
+    fullAddress: "0x71c8b462a8fa21d4fb18a3e7d0b04a29df20f92a",
     score: 96,
     pnl: 184200,
     roi: 64.8,
@@ -24,6 +29,7 @@ let traders = [
     id: "delta",
     name: "Delta Sentry",
     wallet: "0x42bd...92E1",
+    fullAddress: "0x42bd4c8d97ac6f13e41bb8b2c66fb9c74d7192e1",
     score: 92,
     pnl: 141870,
     roi: 47.5,
@@ -45,6 +51,7 @@ let traders = [
     id: "novacap",
     name: "NovaCap",
     wallet: "0x93aa...b11D",
+    fullAddress: "0x93aa9a56fd272fc971e8d93a70d1cb8523b0b11d",
     score: 89,
     pnl: 119430,
     roi: 39.2,
@@ -66,6 +73,7 @@ let traders = [
     id: "helios",
     name: "Helios Tape",
     wallet: "0x628d...39Ac",
+    fullAddress: "0x628d91f74fb8610a416d3cdd2648c535dc2239ac",
     score: 84,
     pnl: 103220,
     roi: 31.4,
@@ -87,6 +95,7 @@ let traders = [
     id: "orion",
     name: "Orion Edge",
     wallet: "0x15e2...Cc04",
+    fullAddress: "0x15e22c21f547c6c10d53c9ed45132f2743decc04",
     score: 77,
     pnl: 76400,
     roi: 27.8,
@@ -102,6 +111,160 @@ let traders = [
       { asset: "BTC", side: "SHORT", size: 19, entry: 63680, lev: 3.2 },
       { asset: "ETH", side: "LONG", size: 9, entry: 3314, lev: 2.2 },
       { asset: "PEPE", side: "SHORT", size: 3, entry: 0.000012, lev: 2.6 }
+    ]
+  },
+  {
+    id: "kairon",
+    name: "Kairon Drift",
+    wallet: "0x8f11...B6D2",
+    fullAddress: "0x8f11c6cfbb245c7f1c7e1c2f5a4d9bc18674b6d2",
+    score: 91,
+    pnl: 132760,
+    roi: 44.1,
+    win: 64,
+    mdd: 7.2,
+    freq: 98,
+    funding: 7200,
+    hold: "9h 05m",
+    liq: 0,
+    allocation: "BTC 34% / HYPE 27% / ETH 21%",
+    history: [1, 6, 8, 15, 17, 23, 28, 31, 36, 40, 43, 45],
+    positions: [
+      { asset: "BTC", side: "LONG", size: 14, entry: 62980, lev: 1.8 },
+      { asset: "HYPE", side: "LONG", size: 12, entry: 34.2, lev: 1.5 },
+      { asset: "ETH", side: "SHORT", size: 7, entry: 3371, lev: 1.2 }
+    ]
+  },
+  {
+    id: "meridian",
+    name: "Meridian Flow",
+    wallet: "0x6b90...D811",
+    fullAddress: "0x6b9058d94d8815df622fa40f7ae58c0ddf12d811",
+    score: 88,
+    pnl: 110540,
+    roi: 36.6,
+    win: 59,
+    mdd: 6.8,
+    freq: 121,
+    funding: 3840,
+    hold: "5h 50m",
+    liq: 0,
+    allocation: "ETH 42% / BTC 24% / AAVE 11%",
+    history: [0, 4, 7, 13, 12, 18, 20, 26, 31, 33, 35, 37],
+    positions: [
+      { asset: "ETH", side: "LONG", size: 18, entry: 3304, lev: 2.0 },
+      { asset: "BTC", side: "LONG", size: 8, entry: 62590, lev: 1.3 },
+      { asset: "AAVE", side: "SHORT", size: 4, entry: 101.4, lev: 1.4 }
+    ]
+  },
+  {
+    id: "vector",
+    name: "Vector North",
+    wallet: "0xb044...2A90",
+    fullAddress: "0xb044fcf8340f4933e15bd2a00a62ad1017f92a90",
+    score: 86,
+    pnl: 98210,
+    roi: 33.3,
+    win: 57,
+    mdd: 9.4,
+    freq: 156,
+    funding: -680,
+    hold: "3h 25m",
+    liq: 0,
+    allocation: "SOL 31% / BTC 29% / HYPE 17%",
+    history: [2, 5, 10, 8, 16, 22, 19, 25, 30, 33, 31, 34],
+    positions: [
+      { asset: "SOL", side: "LONG", size: 16, entry: 142.7, lev: 2.1 },
+      { asset: "BTC", side: "SHORT", size: 10, entry: 63820, lev: 1.7 },
+      { asset: "HYPE", side: "LONG", size: 8, entry: 33.8, lev: 1.5 }
+    ]
+  },
+  {
+    id: "prism",
+    name: "Prism Ledger",
+    wallet: "0x36ef...B447",
+    fullAddress: "0x36efdc310789caa49d05e13e58d05d4c2e2bb447",
+    score: 82,
+    pnl: 87290,
+    roi: 29.9,
+    win: 54,
+    mdd: 10.7,
+    freq: 64,
+    funding: 2100,
+    hold: "16h 40m",
+    liq: 0,
+    allocation: "BTC 38% / ETH 33% / LINK 9%",
+    history: [1, 5, 9, 12, 15, 14, 18, 23, 25, 27, 30, 29],
+    positions: [
+      { asset: "BTC", side: "LONG", size: 15, entry: 62720, lev: 1.4 },
+      { asset: "ETH", side: "LONG", size: 13, entry: 3287, lev: 1.3 },
+      { asset: "LINK", side: "SHORT", size: 3, entry: 14.9, lev: 1.1 }
+    ]
+  },
+  {
+    id: "atlas",
+    name: "Atlas Carry",
+    wallet: "0xf07a...199C",
+    fullAddress: "0xf07a4f3d1b59e77e30bb2d712f86ae3569a2199c",
+    score: 80,
+    pnl: 82140,
+    roi: 25.7,
+    win: 62,
+    mdd: 4.9,
+    freq: 42,
+    funding: 11920,
+    hold: "1d 6h",
+    liq: 0,
+    allocation: "ETH 35% / BTC 30% / USDC 20%",
+    history: [0, 2, 5, 8, 10, 13, 15, 17, 20, 22, 24, 26],
+    positions: [
+      { asset: "ETH", side: "LONG", size: 12, entry: 3264, lev: 1.2 },
+      { asset: "BTC", side: "LONG", size: 9, entry: 62420, lev: 1.1 },
+      { asset: "USDC", side: "LONG", size: 5, entry: 1, lev: 1 }
+    ]
+  },
+  {
+    id: "sentinel",
+    name: "Sentinel Basis",
+    wallet: "0x51ca...78AE",
+    fullAddress: "0x51ca2946cf8712a079470729227f9bd793fc78ae",
+    score: 78,
+    pnl: 69580,
+    roi: 22.8,
+    win: 53,
+    mdd: 13.1,
+    freq: 207,
+    funding: -3360,
+    hold: "2h 15m",
+    liq: 1,
+    allocation: "BTC 29% / SOL 25% / ETH 20%",
+    history: [3, 6, 11, 14, 12, 17, 22, 18, 21, 26, 20, 23],
+    positions: [
+      { asset: "BTC", side: "SHORT", size: 13, entry: 63760, lev: 2.7 },
+      { asset: "SOL", side: "LONG", size: 11, entry: 141.9, lev: 2.0 },
+      { asset: "ETH", side: "LONG", size: 7, entry: 3291, lev: 1.8 }
+    ]
+  },
+  {
+    id: "radix",
+    name: "Radix Apex",
+    wallet: "0x24d6...33F0",
+    fullAddress: "0x24d6fb0e5a0f6885d0bb8ce55b3dd88a54df33f0",
+    score: 74,
+    pnl: 58840,
+    roi: 19.4,
+    win: 51,
+    mdd: 15.8,
+    freq: 246,
+    funding: -5400,
+    hold: "55m",
+    liq: 1,
+    allocation: "HYPE 28% / BTC 26% / ETH 18%",
+    history: [5, 9, 12, 16, 11, 18, 21, 14, 19, 22, 17, 20],
+    positions: [
+      { asset: "HYPE", side: "LONG", size: 13, entry: 34.6, lev: 3.1 },
+      { asset: "BTC", side: "SHORT", size: 12, entry: 63640, lev: 2.9 },
+      { asset: "ETH", side: "SHORT", size: 8, entry: 3358, lev: 2.2 }
     ]
   }
 ];
@@ -182,6 +345,8 @@ const i18n = {
     selectTrader: "Select a trader",
     addToPortfolio: "Add to Portfolio",
     inPortfolio: "In Portfolio",
+    openOnDex: "Open on DEX",
+    viewDexDashboard: "View DEX dashboard",
     positionFeed: "Real-Time Position Feed",
     cumulativeRoi: "Cumulative ROI",
     assetAllocation: "Asset Allocation",
@@ -296,6 +461,8 @@ const i18n = {
     selectTrader: "트레이더 선택",
     addToPortfolio: "포트폴리오에 추가",
     inPortfolio: "포트폴리오 포함",
+    openOnDex: "DEX에서 보기",
+    viewDexDashboard: "DEX 대시보드 보기",
     positionFeed: "실시간 포지션 피드",
     cumulativeRoi: "누적 ROI",
     assetAllocation: "자산 배분",
@@ -469,6 +636,8 @@ function buildVaultTrader(vault) {
     id: `hl-${vault.vaultAddress.slice(2, 8)}`,
     name: vault.name || "Hyperliquid Vault",
     wallet: `${vault.vaultAddress.slice(0, 8)}...${vault.vaultAddress.slice(-4)}`,
+    fullAddress: vault.vaultAddress,
+    dexUrl: dexUrl(vault.vaultAddress),
     score: Math.round(Math.max(62, Math.min(98, 84 + roi - mdd / 2 + Math.log10(Math.max(volume, 1))))),
     pnl,
     roi: Number(roi.toFixed(2)),
@@ -508,6 +677,8 @@ function buildWalletTrader(address, clearinghouseState) {
     id,
     name: `Hyperliquid ${address.slice(0, 6)}`,
     wallet: `${address.slice(0, 8)}...${address.slice(-4)}`,
+    fullAddress: address,
+    dexUrl: dexUrl(address),
     score: Math.round(Math.max(50, Math.min(95, 76 + positions.length * 3 - leverage))),
     pnl: Number(clearinghouseState.crossMarginSummary?.totalRawUsd || accountValue || 0),
     roi,
@@ -602,7 +773,10 @@ function renderTraders() {
     <article class="trader-card ${trader.id === state.selectedTrader ? "active" : ""}" data-id="${trader.id}">
       <div class="card-top">
         <div><strong>${trader.name}</strong><br><small>${trader.wallet}</small></div>
-        <div class="score">${trader.score}</div>
+        <div class="card-actions">
+          <a class="dex-link compact" href="${traderDexUrl(trader)}" target="_blank" rel="noopener noreferrer" data-dex-link>${t("openOnDex")}</a>
+          <div class="score">${trader.score}</div>
+        </div>
       </div>
       <div class="mini-stats">
         <div><span>${t("sortPnl")}</span><strong>${fmtMoney(trader.pnl)}</strong></div>
@@ -618,6 +792,9 @@ function renderTraders() {
       state.selectedTrader = card.dataset.id;
       render();
     });
+  });
+  document.querySelectorAll("[data-dex-link]").forEach(link => {
+    link.addEventListener("click", event => event.stopPropagation());
   });
 }
 
@@ -663,6 +840,8 @@ function renderProfile() {
   const trader = selectedTrader();
   $("#profileName").textContent = trader.name;
   $("#walletLine").innerHTML = `<span>${trader.wallet}</span><span>${t("funding")} ${fmtMoney(trader.funding)}</span>`;
+  $("#profileDexLink").href = traderDexUrl(trader);
+  $("#profileDexLink").textContent = t("viewDexDashboard");
   $("#followBtn").textContent = state.portfolio[trader.id] ? t("inPortfolio") : t("addToPortfolio");
   $("#profileStats").innerHTML = `
     <div><span>${t("cumulativeRoi")}</span><strong>${trader.roi}%</strong></div>
