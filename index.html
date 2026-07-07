@@ -20,6 +20,7 @@
         <a href="#traders" data-i18n="navDiscovery">Trader Discovery</a>
         <a href="#portfolio" data-i18n="navPortfolio">Paper Portfolio</a>
         <a href="#defense" data-i18n="navDefense">Circuit Breaker</a>
+        <a href="#how-to-use" data-i18n="navHowToUse">How to Use</a>
       </nav>
       <div class="system-card">
         <span class="pulse"></span>
@@ -190,6 +191,34 @@
           <span class="chip danger" id="riskBadge">Monitoring</span>
         </div>
         <div class="event-log" id="eventLog"></div>
+      </section>
+
+      <section class="panel how-panel" id="how-to-use">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow" data-i18n="howEyebrow">Operating Guide</p>
+            <h2 data-i18n="howTitle">How to Use SignalVault</h2>
+          </div>
+          <span class="chip" data-i18n="howMode">Live + paper mode</span>
+        </div>
+        <div class="how-grid">
+          <article>
+            <strong data-i18n="howStep1Title">1. Load real DEX data</strong>
+            <p data-i18n="howStep1Body">Click Load Live DEX Data to fetch Hyperliquid public market prices and add the HLP vault as a real tracked source.</p>
+          </article>
+          <article>
+            <strong data-i18n="howStep2Title">2. Track a wallet or vault</strong>
+            <p data-i18n="howStep2Body">Paste a Hyperliquid wallet or vault address, then click Track Wallet to pull public account or vault data.</p>
+          </article>
+          <article>
+            <strong data-i18n="howStep3Title">3. Build a paper portfolio</strong>
+            <p data-i18n="howStep3Body">Select traders, adjust weights, and use exposure controls to limit asset concentration and leverage.</p>
+          </article>
+          <article>
+            <strong data-i18n="howStep4Title">4. Check defense rules</strong>
+            <p data-i18n="howStep4Body">Run Defense Check to auto-eject risky traders and test stop-loss behavior before using real capital.</p>
+          </article>
+        </div>
       </section>
     </main>
 

@@ -423,8 +423,39 @@ canvas {
 }
 
 .net-panel,
-.defense-panel {
+.defense-panel,
+.how-panel {
   grid-column: 1 / -1;
+}
+
+.how-panel {
+  margin-top: 14px;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.how-grid article {
+  min-height: 150px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101720;
+}
+
+.how-grid strong {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.how-grid p {
+  color: var(--muted);
+  line-height: 1.5;
+  font-size: 13px;
 }
 
 .chip {
@@ -530,6 +561,7 @@ input[type="range"] {
 
   .metric-grid,
   .dex-grid,
+  .how-grid,
   .workbench,
   .portfolio-grid {
     grid-template-columns: 1fr;
