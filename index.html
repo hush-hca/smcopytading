@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SignalVault - Smart Money Copy Trading</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SV</div>
+        <div>
+          <strong>SignalVault</strong>
+          <span>Perp DEX intelligence</span>
+        </div>
+      </div>
+      <nav>
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#traders">Trader Discovery</a>
+        <a href="#portfolio">Paper Portfolio</a>
+        <a href="#defense">Circuit Breaker</a>
+      </nav>
+      <div class="system-card">
+        <span class="pulse"></span>
+        <div>
+          <strong>Live Indexer</strong>
+          <small>392,418 wallets scanned</small>
+        </div>
+      </div>
+    </aside>
+
+    <main id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Smart Money Copy Trading</p>
+          <h1>Track the top 0.01% of perpetual DEX traders.</h1>
+        </div>
+        <div class="actions">
+          <button id="refreshBtn" type="button">Refresh Feed</button>
+          <button id="simulateBtn" class="primary" type="button">Run Defense Check</button>
+        </div>
+      </header>
+
+      <section class="metric-grid">
+        <article>
+          <span>AI Trust Score Avg</span>
+          <strong id="avgScore">0</strong>
+          <small>Selected trader composite</small>
+        </article>
+        <article>
+          <span>Virtual AUM</span>
+          <strong>$1,000,000</strong>
+          <small>Paper trading balance</small>
+        </article>
+        <article>
+          <span>Net Leverage</span>
+          <strong id="netLeverage">0.00x</strong>
+          <small>After trader weighting</small>
+        </article>
+        <article>
+          <span>Circuit Status</span>
+          <strong id="circuitStatus">Armed</strong>
+          <small id="circuitNote">No active breach</small>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <div class="panel trader-panel" id="traders">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Discovery & Retrieval</p>
+              <h2>Real Trader Dashboard</h2>
+            </div>
+            <select id="sortMode" aria-label="Sort traders">
+              <option value="score">AI Trust Score</option>
+              <option value="pnl">30D PnL</option>
+              <option value="mdd">Lowest MDD</option>
+              <option value="win">Win Rate</option>
+            </select>
+          </div>
+          <div class="trader-list" id="traderList"></div>
+        </div>
+
+        <div class="panel detail-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Wallet Profile</p>
+              <h2 id="profileName">Select a trader</h2>
+            </div>
+            <button id="followBtn" type="button">Add to Portfolio</button>
+          </div>
+          <div class="wallet-line" id="walletLine"></div>
+          <canvas id="roiChart" width="780" height="260" aria-label="ROI chart"></canvas>
+          <div class="profile-stats" id="profileStats"></div>
+          <h3>Real-Time Position Feed</h3>
+          <div class="positions" id="positionFeed"></div>
+        </div>
+      </section>
+
+      <section class="portfolio-grid" id="portfolio">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Paper Portfolio Engine</p>
+              <h2>Trader Combinations</h2>
+            </div>
+            <span class="chip" id="selectedCount">0 selected</span>
+          </div>
+          <div id="portfolioRows" class="portfolio-rows"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Risk Configuration</p>
+              <h2>Exposure Controls</h2>
+            </div>
+          </div>
+          <label class="control">
+            <span>Max single asset exposure <b id="maxAssetLabel">28%</b></span>
+            <input id="maxAsset" type="range" min="10" max="50" value="28" />
+          </label>
+          <label class="control">
+            <span>Max portfolio leverage <b id="maxLevLabel">4.8x</b></span>
+            <input id="maxLev" type="range" min="1" max="5" step="0.1" value="4.8" />
+          </label>
+          <label class="control">
+            <span>Trader MDD ejection threshold <b id="mddLabel">12%</b></span>
+            <input id="mddLimit" type="range" min="5" max="25" value="12" />
+          </label>
+          <label class="control">
+            <span>Portfolio stop-loss <b id="stopLabel">7%</b></span>
+            <input id="stopLoss" type="range" min="3" max="20" value="7" />
+          </label>
+        </div>
+
+        <div class="panel net-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Net Exposure Calculation</p>
+              <h2>Aggregated Long/Short Signals</h2>
+            </div>
+          </div>
+          <div id="exposureBars" class="exposure-bars"></div>
+        </div>
+      </section>
+
+      <section class="panel defense-panel" id="defense">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Automated Defense System</p>
+            <h2>Circuit Breaker Events</h2>
+          </div>
+          <span class="chip danger" id="riskBadge">Monitoring</span>
+        </div>
+        <div class="event-log" id="eventLog"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
